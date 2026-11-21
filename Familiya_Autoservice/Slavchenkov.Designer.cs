@@ -1,4 +1,4 @@
-﻿// Создание кода T4 для модели "C:\3 курс\ИСП-3524\Славченков\Familiya_Autoservice\Familiya_Autoservice\Slavchenkov.edmx" включено. 
+﻿// Создание кода T4 для модели "C:\Users\Stanislav\Desktop\gh\Славченков\Familiya_Autoservice\Familiya_Autoservice\Slavchenkov.edmx" включено. 
 // Чтобы включить формирование кода прежних версий, измените значение свойства "Стратегия создания кода" конструктора
 // на "Legacy ObjectContext". Это свойство доступно в окне "Свойства", если модель
 // открыта в конструкторе.

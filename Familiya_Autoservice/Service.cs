@@ -28,20 +28,22 @@ namespace Familiya_Autoservice
         public int Duration { get; set; }
         public decimal Cost { get; set; }
         public double Discount { get; set; }
-        public int DiscountInt {
-            get {
+        public int DiscountInt
+        {
+            get
+            {
                 return (int)(Discount * 100);
             }
             set
             {
                 Discount = value / 100.0;
             }
-                }
+        }
         public string OldCost
         {
             get
             {
-                if(Discount>0)
+                if (Discount > 0)
                 {
                     return Cost.ToString();
                 }
@@ -55,7 +57,7 @@ namespace Familiya_Autoservice
         {
             get
             {
-                if(Discount>0)
+                if (Discount > 0)
                 {
                     return ((decimal)Cost - (decimal)Cost * (decimal)Discount / 100);
                 }
@@ -69,7 +71,7 @@ namespace Familiya_Autoservice
         {
             get
             {
-                if(Discount>0)
+                if (Discount > 0)
                 {
                     return (SolidColorBrush)new BrushConverter().ConvertFromString("LightGreen");
                 }

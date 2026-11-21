@@ -26,7 +26,7 @@ namespace Familiya_Autoservice
                 _context = new Славченков_автосервисEntities1();
             return _context;
         }
-    
+
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             throw new UnintentionalCodeFirstException();
