@@ -37,17 +37,22 @@ namespace Slavchenkov_Autoservice
                 Errors.AppendLine("Укажите название услуги");
             if (_currentService.Cost <= 0)
                 Errors.AppendLine("Укажите стоимость услуги");
-            if (_currentService.Discount <= 0 || _currentService.Discount> 100)
+            if (_currentService.Discount < 0 || _currentService.Discount > 100)
                 Errors.AppendLine("Укажите скидку от 0 до 100");
-            if (_currentService.Duration <0||_currentService.Duration>240)
+            if (_currentService.Duration < 0 || _currentService.Duration > 240)
                 Errors.AppendLine("Длительность не может быть больше 240 минут или меньше 0");
+
             if (Errors.Length > 0)
             {
                 MessageBox.Show(Errors.ToString());
                 return;
             }
+
             var AllServices = Славченков_автосервисEntities1.GetContext().Service.ToList();
-            AllServices = AllServices.Where(p => p.Title == _currentService.Title).ToList();
+            AllServices = AllServices
+                .Where(p => p.Title == _currentService.Title && p.ID != _currentService.ID)
+                .ToList();
+
             if (AllServices.Count == 0)
             {
                 if (_currentService.ID == 0)
@@ -70,5 +75,6 @@ namespace Slavchenkov_Autoservice
                 MessageBox.Show("Уже существует такая услуга");
             }
         }
+
     }
 }
